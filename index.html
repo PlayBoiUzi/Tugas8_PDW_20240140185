@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON — Furniture Artisanal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:   '#F5EFE6',
+            sand:    '#E8D9C4',
+            walnut:  '#7C5A3E',
+            oak:     '#B8854A',
+            charcoal:'#2C2416',
+            mist:    '#EDE8E0',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['"Cormorant Garamond"', 'serif'],
+            sans:    ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --cream:   #F5EFE6;
+      --sand:    #E8D9C4;
+      --walnut:  #7C5A3E;
+      --oak:     #B8854A;
+      --charcoal:#2C2416;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* === Grain overlay === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* === Nav === */
+    nav { transition: background .4s, box-shadow .4s; }
+    nav.scrolled { background: rgba(245,239,230,.92); backdrop-filter: blur(10px); box-shadow: 0 2px 24px rgba(44,36,22,.08); }
+
+    /* === Hero === */
+    .hero-img {
+      background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(44,36,22,.55) 0%, rgba(44,36,22,.15) 60%, transparent 100%);
+    }
+
+    /* === Cards === */
+    .product-card { transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(44,36,22,.15); }
+    .product-card:hover .card-img { transform: scale(1.05); }
+    .card-img { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+
+    /* === Buttons === */
+    .btn-primary {
+      background: var(--walnut);
+      color: var(--cream);
+      border: 2px solid var(--walnut);
+      transition: background .3s, color .3s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--charcoal); border-color: var(--charcoal); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid var(--cream);
+      transition: background .3s, color .3s, transform .2s;
+    }
+    .btn-outline:hover { background: var(--cream); color: var(--charcoal); transform: translateY(-2px); }
+
+    /* === Section fade-in === */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* === Horizontal rule === */
+    .rule { width: 60px; height: 2px; background: var(--oak); }
+
+    /* === Marquee === */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-inner { animation: marquee 22s linear infinite; }
+
+    /* === Testimonial === */
+    .quote-mark { font-size: 6rem; line-height: 1; color: var(--oak); opacity: .25; font-family: 'Playfair Display', serif; }
+
+    /* === Footer link === */
+    .footer-link { transition: color .2s; }
+    .footer-link:hover { color: var(--oak); }
+
+    /* === Mobile menu === */
+    #mobile-menu { transition: max-height .4s ease, opacity .4s ease; max-height: 0; overflow: hidden; opacity: 0; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="font-display text-2xl font-black tracking-tight text-charcoal">
+        MAISON<span class="text-oak">.</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-10 font-sans text-sm tracking-widest uppercase text-charcoal/80">
+        <li><a href="#products" class="hover:text-oak transition-colors">Koleksi</a></li>
+        <li><a href="#about" class="hover:text-oak transition-colors">Tentang</a></li>
+        <li><a href="#testimonial" class="hover:text-oak transition-colors">Ulasan</a></li>
+        <li><a href="#contact" class="hover:text-oak transition-colors">Kontak</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="#products" class="hidden md:inline-block btn-primary px-6 py-2.5 rounded-full text-sm font-sans tracking-wide">
+        Belanja Sekarang
+      </a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5" aria-label="menu">
+        <span class="block w-6 h-0.5 bg-charcoal"></span>
+        <span class="block w-6 h-0.5 bg-charcoal"></span>
+        <span class="block w-4 h-0.5 bg-charcoal"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-cream/95 backdrop-blur-md mt-3 rounded-2xl overflow-hidden">
+      <ul class="flex flex-col gap-1 p-4 font-sans text-sm tracking-widest uppercase text-charcoal/80">
+        <li><a href="#products" class="block py-2 px-3 hover:text-oak transition-colors">Koleksi</a></li>
+        <li><a href="#about"    class="block py-2 px-3 hover:text-oak transition-colors">Tentang</a></li>
+        <li><a href="#testimonial" class="block py-2 px-3 hover:text-oak transition-colors">Ulasan</a></li>
+        <li><a href="#contact"  class="block py-2 px-3 hover:text-oak transition-colors">Kontak</a></li>
+        <li><a href="#products" class="block mt-2 btn-primary text-center px-6 py-2.5 rounded-full">Belanja Sekarang</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative hero-img min-h-screen flex items-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32">
+      <p class="font-body italic text-sand/80 tracking-widest uppercase text-sm mb-6 reveal">— Koleksi Terbaru 2025</p>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black text-cream leading-[1.05] max-w-3xl reveal" style="transition-delay:.1s">
+        Ruang Hidup<br/>
+        <em class="font-light">yang Bermakna</em>
+      </h1>
+      <p class="mt-6 text-sand/80 font-sans text-base md:text-lg max-w-md leading-relaxed reveal" style="transition-delay:.2s">
+        Furniture premium buatan tangan — perpaduan tradisi ukiran lokal dengan estetika kontemporer yang tak lekang oleh waktu.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 reveal" style="transition-delay:.3s">
+        <a href="#products" class="btn-outline px-8 py-3.5 rounded-full font-sans text-sm tracking-wide">
+          Jelajahi Koleksi ↓
+        </a>
+        <a href="#about" class="bg-oak/20 backdrop-blur-sm text-cream border-2 border-oak/40 hover:border-oak px-8 py-3.5 rounded-full font-sans text-sm tracking-wide transition-all">
+          Tentang Kami
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-20 flex flex-wrap gap-12 reveal" style="transition-delay:.4s">
+        <div>
+          <p class="font-display text-4xl font-black text-oak">12+</p>
+          <p class="font-sans text-xs tracking-widest uppercase text-sand/70 mt-1">Tahun Pengalaman</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-black text-oak">840+</p>
+          <p class="font-sans text-xs tracking-widest uppercase text-sand/70 mt-1">Proyek Selesai</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-black text-oak">100%</p>
+          <p class="font-sans text-xs tracking-widest uppercase text-sand/70 mt-1">Kayu Berkelanjutan</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 reveal">
+      <span class="font-sans text-xs tracking-widest uppercase text-sand/50">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-sand/50 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="bg-charcoal py-4 overflow-hidden">
+    <div class="marquee-inner flex whitespace-nowrap select-none">
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Sofa Artisanal</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-cream text-lg font-semibold px-8">Meja Kayu Solid</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Kursi Scandinavian</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-cream text-lg font-semibold px-8">Lemari Ukir</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Rak Minimalis</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Sofa Artisanal</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-cream text-lg font-semibold px-8">Meja Kayu Solid</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Kursi Scandinavian</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-cream text-lg font-semibold px-8">Lemari Ukir</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+      <span class="font-display italic text-oak text-lg font-semibold px-8">Rak Minimalis</span>
+      <span class="font-sans text-sand/40 text-sm px-4">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section id="products" class="py-28 px-6 md:px-12 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <div class="rule mb-4"></div>
+          <h2 class="font-display text-4xl md:text-5xl font-black text-charcoal">Koleksi Pilihan</h2>
+          <p class="font-body text-walnut/70 text-lg mt-2 italic">Dibuat dengan tangan, dirawat dengan hati</p>
+        </div>
+        <a href="#" class="btn-primary self-start md:self-auto px-7 py-3 rounded-full font-sans text-sm tracking-wide">
+          Lihat Semua →
+        </a>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div class="product-card bg-mist rounded-3xl overflow-hidden cursor-pointer reveal">
+          <div class="overflow-hidden h-64 md:h-72">
+            <img class="card-img w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80"
+              alt="Sofa Oslo" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <span class="font-sans text-xs tracking-widest uppercase text-oak">Ruang Tamu</span>
+            <h3 class="font-display text-2xl font-bold text-charcoal mt-1">Sofa Oslo</h3>
+            <p class="font-sans text-sm text-charcoal/60 mt-2 leading-relaxed">Rangka kayu jati solid, bantal premium berbahan wol organik.</p>
+            <div class="flex items-center justify-between mt-5">
+              <p class="font-display text-xl font-bold text-walnut">Rp 8.500.000</p>
+              <button class="btn-primary px-5 py-2 rounded-full text-sm font-sans">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — featured -->
+        <div class="product-card bg-charcoal rounded-3xl overflow-hidden cursor-pointer reveal" style="transition-delay:.1s">
+          <div class="overflow-hidden h-64 md:h-72 relative">
+            <img class="card-img w-full h-full object-cover opacity-80"
+              src="https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=800&q=80"
+              alt="Meja Kayu Solid" loading="lazy" />
+            <span class="absolute top-4 left-4 bg-oak text-cream text-xs font-sans px-3 py-1 rounded-full tracking-wide">Terlaris</span>
+          </div>
+          <div class="p-6">
+            <span class="font-sans text-xs tracking-widest uppercase text-oak/70">Ruang Makan</span>
+            <h3 class="font-display text-2xl font-bold text-cream mt-1">Meja Jati Oval</h3>
+            <p class="font-sans text-sm text-sand/60 mt-2 leading-relaxed">Finishing natural oil, tahan lama untuk keluarga aktif.</p>
+            <div class="flex items-center justify-between mt-5">
+              <p class="font-display text-xl font-bold text-oak">Rp 12.900.000</p>
+              <button class="bg-oak text-cream border-2 border-oak hover:bg-oak/80 px-5 py-2 rounded-full text-sm font-sans transition-all">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card bg-mist rounded-3xl overflow-hidden cursor-pointer reveal" style="transition-delay:.2s">
+          <div class="overflow-hidden h-64 md:h-72">
+            <img class="card-img w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80"
+              alt="Kursi Baca" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <span class="font-sans text-xs tracking-widest uppercase text-oak">Kamar Tidur</span>
+            <h3 class="font-display text-2xl font-bold text-charcoal mt-1">Kursi Baca Elm</h3>
+            <p class="font-sans text-sm text-charcoal/60 mt-2 leading-relaxed">Desain ergonomis, kayu elm pilihan, sudut ideal untuk bersantai.</p>
+            <div class="flex items-center justify-between mt-5">
+              <p class="font-display text-xl font-bold text-walnut">Rp 4.200.000</p>
+              <button class="btn-primary px-5 py-2 rounded-full text-sm font-sans">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card bg-mist rounded-3xl overflow-hidden cursor-pointer reveal" style="transition-delay:.1s">
+          <div class="overflow-hidden h-64 md:h-72">
+            <img class="card-img w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=800&q=80"
+              alt="Lemari" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <span class="font-sans text-xs tracking-widest uppercase text-oak">Kamar Tidur</span>
+            <h3 class="font-display text-2xl font-bold text-charcoal mt-1">Lemari Geser Kayu</h3>
+            <p class="font-sans text-sm text-charcoal/60 mt-2 leading-relaxed">Pintu geser lembut, sistem penyimpanan modular yang fleksibel.</p>
+            <div class="flex items-center justify-between mt-5">
+              <p class="font-display text-xl font-bold text-walnut">Rp 16.750.000</p>
+              <button class="btn-primary px-5 py-2 rounded-full text-sm font-sans">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="product-card bg-mist rounded-3xl overflow-hidden cursor-pointer reveal" style="transition-delay:.2s">
+          <div class="overflow-hidden h-64 md:h-72">
+            <img class="card-img w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=800&q=80"
+              alt="Meja Kopi" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <span class="font-sans text-xs tracking-widest uppercase text-oak">Ruang Tamu</span>
+            <h3 class="font-display text-2xl font-bold text-charcoal mt-1">Meja Kopi Walnut</h3>
+            <p class="font-sans text-sm text-charcoal/60 mt-2 leading-relaxed">Kaki hairpin baja hitam, permukaan walnut Amerika premium.</p>
+            <div class="flex items-center justify-between mt-5">
+              <p class="font-display text-xl font-bold text-walnut">Rp 3.800.000</p>
+              <button class="btn-primary px-5 py-2 rounded-full text-sm font-sans">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 — CTA card -->
+        <div class="reveal rounded-3xl flex flex-col items-center justify-center text-center p-10 bg-gradient-to-br from-walnut to-charcoal" style="transition-delay:.3s">
+          <p class="font-body italic text-sand/60 text-sm tracking-widest uppercase mb-2">Pesanan Khusus?</p>
+          <h3 class="font-display text-3xl font-black text-cream leading-snug">Desain <em>Impianmu</em></h3>
+          <p class="font-sans text-sand/70 text-sm mt-3 leading-relaxed">Konsultasi gratis dengan desainer kami untuk furnitur custom sesuai selera.</p>
+          <a href="#contact" class="mt-6 btn-outline px-7 py-3 rounded-full font-sans text-sm tracking-wide">Hubungi Kami</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-28 px-6 md:px-12 bg-charcoal">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Image mosaic -->
+      <div class="grid grid-cols-2 gap-4 reveal">
+        <div class="rounded-2xl overflow-hidden h-64 row-span-2">
+          <img src="https://images.unsplash.com/photo-1565183997392-2f6f122e5912?w=600&q=80"
+               alt="Workshop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div class="rounded-2xl overflow-hidden h-[7.5rem]">
+          <img src="https://images.unsplash.com/photo-1611967164521-abae8fba4668?w=400&q=80"
+               alt="Detail kayu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div class="rounded-2xl overflow-hidden h-[7.5rem]">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80"
+               alt="Ruang tamu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="rule mb-6" style="background:#B8854A"></div>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-cream leading-tight">
+          Lahir dari<br/><em class="text-oak font-light">Tangan Pengrajin</em>
+        </h2>
+        <p class="font-body text-sand/70 text-lg mt-6 leading-relaxed">
+          MAISON berdiri sejak 2012 di Jepara — kota seribu ukiran. Kami percaya bahwa furnitur bukan sekadar benda, melainkan warisan yang menemani setiap momen kehidupan keluarga.
+        </p>
+        <p class="font-body text-sand/50 text-base mt-4 leading-relaxed">
+          Setiap potong kayu kami pilih secara langsung dari hutan bersertifikat FSC. Proses pengerjaan dilakukan oleh pengrajin lokal berpengalaman lebih dari dua dekade.
+        </p>
+
+        <div class="grid grid-cols-3 gap-6 mt-10">
+          <div class="border-t border-sand/20 pt-4">
+            <p class="font-display text-3xl font-black text-oak">FSC</p>
+            <p class="font-sans text-xs text-sand/50 mt-1 uppercase tracking-widest">Bersertifikat</p>
+          </div>
+          <div class="border-t border-sand/20 pt-4">
+            <p class="font-display text-3xl font-black text-oak">0%</p>
+            <p class="font-sans text-xs text-sand/50 mt-1 uppercase tracking-widest">Limbah Buang</p>
+          </div>
+          <div class="border-t border-sand/20 pt-4">
+            <p class="font-display text-3xl font-black text-oak">5⭑</p>
+            <p class="font-sans text-xs text-sand/50 mt-1 uppercase tracking-widest">Rating Rata-rata</p>
+          </div>
+        </div>
+
+        <a href="#products" class="mt-10 inline-block btn-outline px-8 py-3.5 rounded-full font-sans text-sm tracking-wide">
+          Jelajahi Koleksi →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section id="testimonial" class="py-28 px-6 md:px-12 bg-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="rule mx-auto mb-4"></div>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-charcoal">Kata Mereka</h2>
+        <p class="font-body italic text-walnut/70 text-lg mt-2">Kebahagiaan pelanggan adalah karya terbaik kami</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="bg-cream rounded-3xl p-8 reveal shadow-sm hover:shadow-lg transition-shadow">
+          <div class="quote-mark">"</div>
+          <p class="font-body text-lg text-charcoal/80 -mt-4 leading-relaxed">
+            Sofa Oslo yang kami beli sudah menemani keluarga selama dua tahun — tidak ada satupun yang berubah, malah makin indah.
+          </p>
+          <div class="flex items-center gap-3 mt-6 border-t border-charcoal/10 pt-5">
+            <img src="https://i.pravatar.cc/48?img=47" class="w-12 h-12 rounded-full object-cover" alt="avatar" />
+            <div>
+              <p class="font-sans font-semibold text-charcoal text-sm">Rina Kusuma</p>
+              <p class="font-sans text-xs text-charcoal/40">Bandung · ⭑⭑⭑⭑⭑</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-8 reveal shadow-sm hover:shadow-lg transition-shadow" style="transition-delay:.1s">
+          <div class="quote-mark">"</div>
+          <p class="font-body text-lg text-charcoal/80 -mt-4 leading-relaxed">
+            Custom lemari kayu dari MAISON persis seperti yang saya bayangkan. Timnya sangat komunikatif dan hasilnya melampaui ekspektasi.
+          </p>
+          <div class="flex items-center gap-3 mt-6 border-t border-charcoal/10 pt-5">
+            <img src="https://i.pravatar.cc/48?img=12" class="w-12 h-12 rounded-full object-cover" alt="avatar" />
+            <div>
+              <p class="font-sans font-semibold text-charcoal text-sm">Budi Santoso</p>
+              <p class="font-sans text-xs text-charcoal/40">Surabaya · ⭑⭑⭑⭑⭑</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-8 reveal shadow-sm hover:shadow-lg transition-shadow" style="transition-delay:.2s">
+          <div class="quote-mark">"</div>
+          <p class="font-body text-lg text-charcoal/80 -mt-4 leading-relaxed">
+            Kualitas kayu dan finishing-nya luar biasa. Harganya sepadan — bahkan lebih dari itu. Sangat direkomendasikan!
+          </p>
+          <div class="flex items-center gap-3 mt-6 border-t border-charcoal/10 pt-5">
+            <img src="https://i.pravatar.cc/48?img=23" class="w-12 h-12 rounded-full object-cover" alt="avatar" />
+            <div>
+              <p class="font-sans font-semibold text-charcoal text-sm">Dewi Pramesti</p>
+              <p class="font-sans text-xs text-charcoal/40">Jakarta · ⭑⭑⭑⭑⭑</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="relative overflow-hidden py-28 px-6 md:px-12 bg-walnut">
+    <!-- Decorative -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-oak/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-charcoal/30 blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center reveal">
+      <p class="font-body italic text-sand/60 tracking-widest uppercase text-sm mb-4">Penawaran Terbatas</p>
+      <h2 class="font-display text-4xl md:text-6xl font-black text-cream leading-tight">
+        Gratis Ongkir<br/>
+        <em class="text-oak">ke Seluruh Jawa</em>
+      </h2>
+      <p class="font-sans text-sand/70 text-base mt-5 leading-relaxed">
+        Berlaku untuk pembelian di atas Rp 5.000.000 hingga akhir Mei 2025.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href="#products" class="bg-cream text-charcoal border-2 border-cream hover:bg-oak hover:text-cream hover:border-oak px-8 py-3.5 rounded-full font-sans text-sm tracking-wide transition-all font-medium">
+          Klaim Sekarang
+        </a>
+        <a href="#contact" class="btn-outline px-8 py-3.5 rounded-full font-sans text-sm tracking-wide">
+          Tanya Dulu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-28 px-6 md:px-12 bg-cream">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <!-- Info -->
+      <div class="reveal">
+        <div class="rule mb-6"></div>
+        <h2 class="font-display text-4xl font-black text-charcoal">Hubungi Kami</h2>
+        <p class="font-body italic text-walnut/60 text-lg mt-2">Siap membantu Anda</p>
+        <ul class="mt-8 space-y-5 font-sans text-sm text-charcoal/70">
+          <li class="flex items-start gap-3">
+            <span class="text-oak text-base mt-0.5">📍</span>
+            <span>Jl. Raya Jepara No. 88, Jepara, Jawa Tengah 59401</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-oak text-base">📞</span>
+            <a href="tel:+628112345678" class="hover:text-oak transition-colors">+62 811 2345 678</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-oak text-base">✉️</span>
+            <a href="mailto:hello@maison.id" class="hover:text-oak transition-colors">hello@maison.id</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-oak text-base">🕐</span>
+            <span>Senin – Sabtu, 08.00 – 17.00 WIB</span>
+          </li>
+        </ul>
+        <!-- Social -->
+        <div class="flex gap-4 mt-8">
+          <a href="#" class="w-10 h-10 rounded-full bg-sand flex items-center justify-center hover:bg-oak hover:text-cream text-charcoal/70 transition-all text-sm font-bold">ig</a>
+          <a href="#" class="w-10 h-10 rounded-full bg-sand flex items-center justify-center hover:bg-oak hover:text-cream text-charcoal/70 transition-all text-sm font-bold">wa</a>
+          <a href="#" class="w-10 h-10 rounded-full bg-sand flex items-center justify-center hover:bg-oak hover:text-cream text-charcoal/70 transition-all text-sm font-bold">fb</a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="bg-mist rounded-3xl p-8 shadow-sm reveal" style="transition-delay:.15s">
+        <h3 class="font-display text-2xl font-bold text-charcoal mb-6">Kirim Pesan</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="font-sans text-xs uppercase tracking-widest text-charcoal/50 block mb-1.5">Nama Lengkap</label>
+            <input type="text" placeholder="Masukkan nama Anda"
+              class="w-full bg-cream border border-charcoal/10 rounded-xl px-4 py-3 font-sans text-sm text-charcoal placeholder-charcoal/30 focus:outline-none focus:border-oak transition-colors" />
+          </div>
+          <div>
+            <label class="font-sans text-xs uppercase tracking-widest text-charcoal/50 block mb-1.5">Email</label>
+            <input type="email" placeholder="email@anda.com"
+              class="w-full bg-cream border border-charcoal/10 rounded-xl px-4 py-3 font-sans text-sm text-charcoal placeholder-charcoal/30 focus:outline-none focus:border-oak transition-colors" />
+          </div>
+          <div>
+            <label class="font-sans text-xs uppercase tracking-widest text-charcoal/50 block mb-1.5">Pesan</label>
+            <textarea rows="4" placeholder="Ceritakan kebutuhan furniture Anda…"
+              class="w-full bg-cream border border-charcoal/10 rounded-xl px-4 py-3 font-sans text-sm text-charcoal placeholder-charcoal/30 focus:outline-none focus:border-oak transition-colors resize-none"></textarea>
+          </div>
+          <button class="btn-primary w-full py-3.5 rounded-xl font-sans text-sm tracking-wide">
+            Kirim Pesan ✉
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-charcoal py-14 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-sand/10">
+        <div class="md:col-span-2">
+          <p class="font-display text-3xl font-black text-cream">MAISON<span class="text-oak">.</span></p>
+          <p class="font-body italic text-sand/40 mt-1">Furniture Artisanal Indonesia</p>
+          <p class="font-sans text-sand/50 text-sm mt-4 leading-relaxed max-w-xs">
+            Menghadirkan kehangatan kayu asli ke setiap sudut rumah Anda sejak 2012.
+          </p>
+        </div>
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-sand/30 mb-4">Navigasi</p>
+          <ul class="space-y-2 font-sans text-sm text-sand/60">
+            <li><a href="#products" class="footer-link">Koleksi</a></li>
+            <li><a href="#about"    class="footer-link">Tentang Kami</a></li>
+            <li><a href="#testimonial" class="footer-link">Ulasan</a></li>
+            <li><a href="#contact"  class="footer-link">Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-sand/30 mb-4">Kategori</p>
+          <ul class="space-y-2 font-sans text-sm text-sand/60">
+            <li><a href="#" class="footer-link">Ruang Tamu</a></li>
+            <li><a href="#" class="footer-link">Ruang Makan</a></li>
+            <li><a href="#" class="footer-link">Kamar Tidur</a></li>
+            <li><a href="#" class="footer-link">Custom Order</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="font-sans text-xs text-sand/30">© 2025 MAISON Furniture. Hak Cipta Dilindungi.</p>
+        <p class="font-sans text-xs text-sand/30">Dibuat dengan ❤ di Jepara, Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // --- Navbar scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // --- Mobile menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // --- Scroll reveal ---
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
